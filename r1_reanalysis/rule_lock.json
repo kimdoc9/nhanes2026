@@ -1,0 +1,22 @@
+{
+  "manuscript": "MD-D-26-13261",
+  "locked_on": "2026-12-31",
+  "status": "POST-REVIEW rule, locked before any replication-cycle bootstrap of Rprop or Rcross was run. Replication point estimates were already known. Not to be described as prespecified.",
+  "unchanged": "samples (979; 1021), 13 nodes and cut-points, network estimation, Rprop definition, original 500 derivation resamples",
+  "primary": {"procedure": "nonparametric bootstrap of the 2017-2018 sample, identical to derivation", "B": 500, "seed": 20260820, "regularization": "fixed at the C values selected in that cycle", "interval": "95% percentile (2.5, 97.5)"},
+  "zero_tolerance": 1e-8,
+  "classification_in_order": [
+    ["No detectable contrast", "abs(point estimate) <= tol in both cycles"],
+    ["Supported in both cycles", "95% interval lower bound > tol in both cycles"],
+    ["Directionally concordant, uncertain", "point estimates have the same nonzero direction, but at least one cycle misses the lower-bound criterion"],
+    ["Non-replicating", "otherwise"]
+  ],
+  "applies_to": ["Rprop", "Rcross"],
+  "sensitivity": {
+    "S1": "bootstrap with EBIC re-selection of C in every resample, 500 per cycle, same seed",
+    "S2": "intercepts re-estimated without penalty with symmetrized J held fixed",
+    "S3": "model-free sample Rprop computed directly from the data",
+    "role": "never upgrades or changes the primary classification; discordant nodes are named in the text"
+  },
+  "stop_rule": "stop and consult the authors if fatigue or sleep disturbance is not supported in both cycles"
+}

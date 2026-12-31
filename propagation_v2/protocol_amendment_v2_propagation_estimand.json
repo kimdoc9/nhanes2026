@@ -1,0 +1,26 @@
+{
+  "project": "Credibility-Aware Virtual Perturbation of Late-Life Depression–Sleep Symptom Systems Using an Ising Model",
+  "amendment_date": "2026-08-20",
+  "version": "v2.0-propagation-estimand",
+  "status": "POST-RESULT METHODOLOGICAL CORRECTION; original Phase 1–3 outputs retained unchanged",
+  "trigger": "Original R_total includes the directly clamped node itself, so even a structurally isolated node can show a positive burden reduction. R_total therefore does not identify network propagation.",
+  "original_primary_estimand": "R_total(j)=E[sum_k X_k] - E[sum_k X_k | X_j=0]",
+  "revised_primary_estimand": "R_prop(j)=sum_{k != j}{E[X_k] - E[X_k | X_j=0]} = R_total(j) - E[X_j].",
+  "direct_component": "R_direct(j)=E[X_j].",
+  "secondary_cross_domain_estimand": "R_cross(j)=sum_{k: domain(k) != domain(j)}{E[X_k]-E[X_k|X_j=0]}.",
+  "secondary_same_domain_estimand": "R_same_other(j)=R_prop(j)-R_cross(j).",
+  "credibility_gate": "credible propagation iff derivation bootstrap percentile 95% CI lower bound for R_prop > 0 AND independent 2017–2018 validation R_prop > 0.",
+  "uncertain_rule": "If derivation and validation R_prop have the same nonzero direction but the derivation bootstrap 95% CI includes 0, classify as directionally reproducible but uncertain and abstain from a credibility claim.",
+  "nonreplication_rule": "If derivation and validation R_prop have opposite directions, classify as non-replicating and abstain.",
+  "null_rule": "If both derivation and validation |R_prop| <= 1e-8, classify as no detectable propagation and abstain.",
+  "causal_boundary": "All clamped-state contrasts remain associational/model-implied conditional contrasts, not do-intervention effects or treatment effects.",
+  "bootstrap": {
+    "B": 500,
+    "seed": 20260820,
+    "regularization": "fixed at derivation-selected nodewise C, unchanged from frozen Phase 3"
+  },
+  "network_model": "unchanged from frozen Phase 3: nodewise L1 logistic pseudolikelihood; EBIC gamma=0.5 for original selection; AND symmetrization; exact 2^13 state enumeration.",
+  "data_and_split": "unchanged: NHANES 2015–2016 derivation, 2017–2018 untouched temporal validation, age >=65, same 13 nodes and complete-case eligibility.",
+  "analysis_order_note": "This amendment was locked before calculating the revised R_prop bootstrap distribution in this execution. It is not claimed to have been prespecified before the original R_total results were inspected.",
+  "amendment_sha256": "25614271e710b67d7f5e3fb0db965eff75214969e1195b8a01fc62741919d74a"
+}
